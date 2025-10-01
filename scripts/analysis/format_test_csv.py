@@ -41,11 +41,11 @@ with open(args.file) as f:
         if row["status"] not in {"failed", "error"}:
             continue
         msg = row["message"].split("\n")[0]
-        msg.replace(
+        msg = msg.replace(
             " - erroring out! It's likely that this is caused by data-dependent control flow or similar.",
             "",
         )
-        msg.replace("\t", " ")
+        msg = msg.replace("\t", " ")
         # Feel free to edit this; the idea is to remove prefixes that are
         # just gooping up the resulting spreadsheet output
         name = row["name"].replace("test_make_fx_symbolic_exhaustive_", "")
